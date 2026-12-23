@@ -1,0 +1,82 @@
+---
+import Base from './Base.astro';
+import Disclosure from '../components/Disclosure.astro';
+import ProductBox from '../components/ProductBox.astro';
+import CompareTable from '../components/CompareTable.astro';
+import { SITE } from '../site.config';
+import { typeLabel, formatDate, type Post } from '../lib/posts';
+
+interface Props { post: Post }
+const { post } = Astro.props;
+const d = post.data;
+const url = new URL(`/${post.id}/`, Astro.site).toString();
+
+// Structured data. Review markup only for hands-on single-product reviews,
+// because Google expects reviews to come from real use.
+const author = { '@type': 'Person', name: SITE.author.name, url: new URL('/about/', Astro.site).toString() };
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: d.title,
+  description: d.description,
+  datePublished: d.published.toISOString(),
+  dateModified: (d.updated ?? d.published).toISOString(),
+  author,
+  mainEntityOfPage: url,
+};
+const review =
+  d.type === 'review' && d.handsOn && d.rating !== undefined && d.products[0]
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'Review',
+        itemReviewed: { '@type': 'Product', name: d.products[0].name },
+        reviewRating: { '@type': 'Rating', ratingValue: d.rating, bestRating: 10 },
+        author,
+      }
+    : null;
+const list =
+  (d.type === 'guide' || d.type === 'comparison') && d.products.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        itemListElement: d.products.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name })),
+      }
+    : null;
+const ranked = d.type === 'guide';
+---
+<Base title={d.title} description={d.description} noindex={d.draft}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(article)} />
+    {review && <script type="application/ld+json" set:html={JSON.stringify(review)} />}
+    {list && <script type="application/ld+json" set:html={JSON.stringify(list)} />}
+  </Fragment>
+  <article class="prose post">
+    {d.draft && <p class="draft-note">Draft: only visible while running the site locally.</p>}
+    <p class="meta">{typeLabel[d.type]}</p>
+    <h1>{d.title}</h1>
+    <p class="byline">
+      By <a href="/about/">{SITE.author.name}</a> ·
+      {d.updated ? <>Updated {formatDate(d.updated)}</> : <>Published {formatDate(d.published)}</>}
+    </p>
+    <Disclosure />
+    {d.handsOn
+      ? <p class="method tested"><strong>How I tested:</strong> {d.testingNotes ?? 'See how I test.'} <a href="/how-i-test/">My testing method</a>.</p>
+      : <p class="method researched"><strong>How this was put together:</strong> I haven't used every product here myself. Picks are based on specs, maker documentation and owner reviews, and each one is marked. <a href="/how-i-test/">How I research and test</a>.</p>}
+    {d.heroImage && <img class="hero" src={d.heroImage} alt={d.title} />}
+    {d.verdict && (
+      <aside class="verdict">
+        <strong>Short answer:</strong> {d.verdict}
+        {review && <span class="score">{d.rating}/10</span>}
+      </aside>
+    )}
+    {d.compare && <CompareTable compare={d.compare} products={d.products} />}
+    <slot />
+    {d.products.length > 0 && d.type !== 'review' && (
+      <>
+        <h2>The picks</h2>
+        {d.products.map((p, i) => <ProductBox product={p} rank={ranked ? i + 1 : undefined} />)}
+      </>
+    )}
+    {d.type === 'review' && d.products[0] && <ProductBox product={d.products[0]} />}
+  </article>
+</Base>

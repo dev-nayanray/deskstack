@@ -1,0 +1,6 @@
+---
+import { amazonUrl, affiliateRel } from '../lib/amazon';
+interface Props { asin?: string; search?: string; label?: string }
+const { asin, search, label = 'Check price on Amazon' } = Astro.props;
+---
+<a class="amazon-btn" href={amazonUrl({ asin, search })} rel={affiliateRel} target="_blank">{label}</a>

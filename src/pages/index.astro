@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import { SITE } from '../site.config';
+import { getPosts } from '../lib/posts';
+const posts = await getPosts();
+const latest = posts.slice(0, 9);
+---
+<Base title={SITE.name} description={SITE.tagline}>
+  <section class="intro">
+    <h1>{SITE.tagline}</h1>
+    <p>
+      I'm {SITE.author.name}, a {SITE.author.role}. I write about the keyboards, hubs, chargers and desk gear
+      that make long coding days easier, and I say clearly which items I've used myself.
+    </p>
+    <p><a href="/how-i-test/">How I test and research</a></p>
+  </section>
+  <section>
+    <h2>Latest</h2>
+    {latest.length === 0 ? <p>Posts are on the way.</p> : <div class="grid">{latest.map((p) => <PostCard post={p} />)}</div>}
+  </section>
+</Base>

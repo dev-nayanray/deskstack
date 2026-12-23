@@ -1,0 +1,10 @@
+---
+import { typeLabel, formatDate, type Post } from '../lib/posts';
+interface Props { post: Post }
+const { post } = Astro.props;
+---
+<article class="card">
+  <p class="meta">{typeLabel[post.data.type]} · {formatDate(post.data.updated ?? post.data.published)}{post.data.draft && ' · DRAFT'}</p>
+  <h3><a href={`/${post.id}/`}>{post.data.title}</a></h3>
+  <p>{post.data.description}</p>
+</article>

@@ -1,0 +1,23 @@
+---
+import Page from '../layouts/Page.astro';
+import { SITE, AMAZON } from '../site.config';
+---
+<Page title="Affiliate disclosure" description="How this site earns money and how that affects what I write.">
+  <p><strong>{AMAZON.disclosure}</strong></p>
+  <p>
+    {SITE.name} is a participant in the Amazon Services LLC Associates Program, an affiliate advertising program
+    designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com.
+  </p>
+  <p>
+    When you click a link to Amazon on this site and buy something, Amazon may pay me a small commission.
+    The price you pay stays the same.
+  </p>
+  <h2>What that means for the reviews</h2>
+  <ul>
+    <li>No brand pays to be included or ranked.</li>
+    <li>If a brand sends me a product to review, the post says so.</li>
+    <li>Each product is marked as either used and tested by me, or researched but not tested.</li>
+    <li>Prices aren't shown on the site. Check the current price on Amazon.</li>
+  </ul>
+  <p>Questions: {SITE.contactEmail}</p>
+</Page>

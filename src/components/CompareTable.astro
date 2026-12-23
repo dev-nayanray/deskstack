@@ -1,0 +1,26 @@
+---
+import type { Post } from '../lib/posts';
+import { amazonUrl, affiliateRel } from '../lib/amazon';
+interface Props { compare: NonNullable<Post['data']['compare']>; products: Post['data']['products'] }
+const { compare, products } = Astro.props;
+const find = (name: string) => products.find((p) => p.name === name);
+---
+<div class="table-wrap">
+  <table class="compare">
+    <thead>
+      <tr><th>Product</th>{compare.columns.map((c) => <th>{c}</th>)}<th>Amazon</th></tr>
+    </thead>
+    <tbody>
+      {compare.rows.map((row) => {
+        const p = find(row.product);
+        return (
+          <tr>
+            <th scope="row">{row.product}</th>
+            {row.values.map((v) => <td>{v}</td>)}
+            <td><a href={amazonUrl({ asin: p?.asin, search: p?.search ?? row.product })} rel={affiliateRel} target="_blank">Check price</a></td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+</div>

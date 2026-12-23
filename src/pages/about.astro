@@ -1,0 +1,22 @@
+---
+import Page from '../layouts/Page.astro';
+import { SITE } from '../site.config';
+---
+<Page title="About" description={`Who writes ${SITE.name} and why.`}>
+  <!-- Add your photo at public/images/author.jpg, then uncomment:
+  <img class="author-photo" src={SITE.author.photo} alt={SITE.author.name} /> -->
+  <p>
+    I'm {SITE.author.name}. I lead WordPress development at a web agency and freelance as a developer,
+    so most of my day is spent at a desk with a keyboard, a mouse, a laptop and too many cables.
+  </p>
+  <p>
+    {SITE.name} is where I write about the gear that makes those days easier: what I use, what I'd buy again,
+    and what I'd skip. I'm based in Bangladesh and write for readers in the US, UK and anywhere else.
+  </p>
+  <p>
+    Everything I've used myself is marked as tested. Anything I haven't used is marked as researched,
+    so you always know which is which. See <a href="/how-i-test/">how I test</a> and
+    <a href="/disclosure/">how the site makes money</a>.
+  </p>
+  <p>Contact: {SITE.contactEmail}</p>
+</Page>

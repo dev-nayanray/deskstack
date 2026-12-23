@@ -1,0 +1,28 @@
+---
+import AmazonButton from './AmazonButton.astro';
+import type { Post } from '../lib/posts';
+interface Props { product: Post['data']['products'][number]; rank?: number }
+const { product, rank } = Astro.props;
+---
+<section class="product" id={product.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}>
+  <header>
+    {rank && <span class="rank">#{rank}</span>}
+    <h3>{product.name}</h3>
+    {product.bestFor && <p class="best-for">Best for: {product.bestFor}</p>}
+    <p class={product.handsOn ? 'badge tested' : 'badge researched'}>
+      {product.handsOn ? 'Used and tested by me' : 'Researched, not tested by me'}
+    </p>
+  </header>
+  {product.image
+    ? <img src={product.image} alt={`${product.name}, photographed by the author`} loading="lazy" />
+    : <div class="photo-placeholder">Own photo goes here</div>}
+  <div class="pros-cons">
+    {product.pros.length > 0 && (
+      <div><h4>Good</h4><ul>{product.pros.map((p) => <li>{p}</li>)}</ul></div>
+    )}
+    {product.cons.length > 0 && (
+      <div><h4>Not so good</h4><ul>{product.cons.map((c) => <li>{c}</li>)}</ul></div>
+    )}
+  </div>
+  <AmazonButton asin={product.asin} search={product.search ?? product.name} />
+</section>

@@ -1,0 +1,23 @@
+---
+import Page from '../layouts/Page.astro';
+import { SITE } from '../site.config';
+const updated = 'DATE TO FILL IN';
+---
+<Page title="Privacy policy" description="What data this site and its partners collect.">
+  <p><em>Last updated: {updated}. Review this page before launch and whenever you add analytics, ads or forms.</em></p>
+  <h2>What this site collects</h2>
+  <p>
+    This site has no accounts, comments or sign-up forms, and doesn't ask for personal details.
+    The hosting provider may keep standard server logs (such as IP address and browser type) for security and to keep the site running.
+  </p>
+  <h2>Amazon affiliate links</h2>
+  <p>
+    Links to Amazon contain a tracking tag. When you click one, Amazon may set cookies in your browser to record that
+    the visit came from this site. Amazon's use of that data is covered by
+    <a href="https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ" rel="noopener" target="_blank">Amazon's privacy notice</a>.
+  </p>
+  <h2>Analytics</h2>
+  <p>None at the moment. If analytics are added, this section will name the tool and what it records.</p>
+  <h2>Contact</h2>
+  <p>Questions about privacy: {SITE.contactEmail}</p>
+</Page>
