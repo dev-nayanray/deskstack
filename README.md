@@ -77,9 +77,8 @@ The repo is ready for Cloudflare Workers Builds (`wrangler.jsonc` serves `dist/`
 
 1. Cloudflare dashboard → **Workers & Pages** → **Create** → **Import a repository** → pick `deskstack`.
 2. Build command: `npm run build`. Deploy command: `npx wrangler deploy` (the default).
-3. Deploy. The site appears at `https://deskstack.<your-account>.workers.dev`.
-4. In the project's **Settings → Build → Variables**, add `SITE_URL` = that workers.dev address, then redeploy, so links and the sitemap use it.
-5. When deskstackhq.com is bought, add it under **Settings → Domains & Routes**, change `SITE_URL` to `https://deskstackhq.com` (or delete it), and redeploy.
+3. Deploy. The site is live at https://deskstack.nayan-ray.workers.dev, and every push to `main` redeploys it.
+4. When deskstackhq.com is bought, add it under **Settings → Domains & Routes**, change `url` in `src/site.config.ts` to `https://deskstackhq.com`, and push.
 
 ## Go-live steps (with the domain)
 

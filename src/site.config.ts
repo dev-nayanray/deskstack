@@ -3,9 +3,10 @@ export const SITE = {
   // Site name.
   name: 'DeskStack',
   tagline: 'Honest gear guides for developers who work from home',
-  // Site address. Set the SITE_URL build variable in Cloudflare to the
-  // workers.dev address while it lives there; without it, deskstackhq.com is used.
-  url: (process.env.SITE_URL || 'https://deskstackhq.com').replace(/\/+$/, ''),
+  // Site address. Live on Cloudflare's free workers.dev address for now.
+  // When deskstackhq.com is bought and added in Cloudflare, change this line to
+  // 'https://deskstackhq.com'. A SITE_URL build variable in Cloudflare overrides it.
+  url: (process.env.SITE_URL || 'https://deskstack.nayan-ray.workers.dev').replace(/\/+$/, ''),
   author: {
     name: 'Nayan Ray',
     role: 'WordPress developer',
